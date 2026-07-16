@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Локальный рабочий планировщик проектов, целей и месячных планов">
+  <title>Рабочий планировщик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-action="open-home" aria-label="Рабочий планировщик — на главную">
+        <span class="brand-mark" aria-hidden="true">Р</span>
+        <span>
+          <strong>Рабочий планировщик</strong>
+          <small>Цели, планы и результат</small>
+        </span>
+      </a>
+
+      <div class="project-tools" id="projectTools">
+        <label class="project-picker">
+          <span>Проект</span>
+          <select id="projectSelect" aria-label="Выбрать проект"></select>
+        </label>
+        <button class="button button-primary" type="button" data-action="create-project">+ Новый проект</button>
+        <button class="button button-secondary" type="button" data-action="export-project">Экспорт</button>
+        <button class="button button-secondary" type="button" data-action="full-backup">Бэкап</button>
+        <button class="button button-secondary" type="button" data-action="import-data">Импорт</button>
+        <button class="button button-soft" type="button" data-action="open-print">PDF</button>
+        <button class="icon-button" type="button" data-action="edit-project" aria-label="Редактировать проект" title="Редактировать проект">✎</button>
+        <button class="icon-button danger-ghost" type="button" data-action="delete-project" aria-label="Удалить проект" title="Удалить проект">⌫</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Основная навигация">
+        <nav class="main-nav" id="mainNav">
+          <button type="button" data-view="week"><span aria-hidden="true">▦</span> Текущая неделя</button>
+          <button type="button" data-view="year"><span aria-hidden="true">◎</span> Год</button>
+          <button type="button" data-view="month"><span aria-hidden="true">▤</span> Месяц</button>
+          <button type="button" data-view="summaries"><span aria-hidden="true">✓</span> Итоги</button>
+          <button type="button" data-view="dashboard"><span aria-hidden="true">◫</span> Дашборд</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Локальное хранение</strong>
+            <small id="storageUsage">Данные сохраняются в браузере</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <div class="loading-state">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Загружаем планировщик…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="modal" id="formDialog" aria-labelledby="formDialogTitle">
+    <form method="dialog" id="entityForm" novalidate>
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="formDialogEyebrow">Настройка</p>
+          <h2 id="formDialogTitle">Создать</h2>
+        </div>
+        <button class="icon-button" type="button" data-action="close-form" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="formFields"></div>
+      <div class="modal-footer">
+        <button class="button button-secondary" type="button" data-action="close-form">Отмена</button>
+        <button class="button button-primary" type="submit" id="formSubmit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-confirm" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="confirm-icon" aria-hidden="true">!</div>
+    <h2 id="confirmTitle">Подтвердите действие</h2>
+    <p id="confirmText"></p>
+    <div class="modal-footer">
+      <button class="button button-secondary" type="button" data-confirm="cancel">Отмена</button>
+      <button class="button button-danger" type="button" data-confirm="accept">Удалить</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <input id="importFileInput" type="file" accept="application/json,.json" hidden>
+
+  <script src="script.js"></script>
+</body>
+</html>
